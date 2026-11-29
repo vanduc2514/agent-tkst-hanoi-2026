@@ -14,6 +14,9 @@ interactive map, a route planner, and agent-readable Markdown.
   them in Vietnamese.
 - `src/events.json` is also the source for cluster names and venue kinds; their translations
   sit in the `vocab` block of each locale file, keyed by the source value.
+- `src/prompts.json` holds the suggested AI prompts. Each entry keeps the Vietnamese `group`,
+  `title` and `content` as the source values and carries the English copy under `en`; the
+  Ask AI tab picks the block for the active locale and keeps edits per locale.
 - `tools/build-agent-files.mjs` reads `src/events.json` and writes `src/index.md` and
   `src/llms.txt`, plus browser-readable `src/index.md.html` and `src/llms.txt.html` wrappers.
 - `src/` is the folder that gets served and copied into the image, so it holds the page, the

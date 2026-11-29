@@ -34,7 +34,7 @@ Tab Hỏi AI gom sẵn vài câu hỏi thường gặp về lịch, địa đi�
 
 Giao diện có hai bản tiếng Việt và tiếng Anh. Trang tự chọn theo ngôn ngữ trình duyệt và mặc định là tiếng Việt; nút đổi ngôn ngữ nằm trên thanh bản đồ (máy tính) hoặc trong bảng điều khiển (điện thoại), và lựa chọn được nhớ trong trình duyệt. Có thể mở thẳng bằng `?lang=en` hoặc `?lang=vi`.
 
-Bản dịch nằm trong `src/i18n/vi.json` và `src/i18n/en.json`, được `src/i18n.js` nạp và áp dụng. Tên hoạt động, mô tả, địa chỉ và nội dung do ban tổ chức công bố vẫn giữ nguyên tiếng Việt; phần được dịch là giao diện, nhãn, thông báo và các tên cụm/loại địa điểm cố định.
+Bản dịch nằm trong `src/i18n/vi.json` và `src/i18n/en.json`, được `src/i18n.js` nạp và áp dụng. Tên hoạt động, mô tả, địa chỉ và nội dung do ban tổ chức công bố vẫn giữ nguyên tiếng Việt; phần được dịch là giao diện, nhãn, thông báo và các tên cụm/loại địa điểm cố định. Các prompt gợi ý trong `src/prompts.json` có thêm bản tiếng Anh ở trường `en`; tab Hỏi AI dùng bản theo ngôn ngữ đang chọn, và phần chỉnh sửa của mỗi bản được lưu riêng.
 
 ## Nguồn dữ liệu
 

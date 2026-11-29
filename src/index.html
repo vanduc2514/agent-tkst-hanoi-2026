@@ -2993,45 +2993,99 @@
 
         const PROMPT_ORDER = ["chatgpt", "claude", "gemini"];
         const PROMPT_GROUP_ORDER = ["Đi quanh đây", "Tìm hiểu", "Trải nghiệm", "Theo gu và tâm trạng", "Lên lịch"];
+        // Prompt data keeps the Vietnamese group/title/content as the source values and
+        // carries the English copy under `en`, so the list follows the active locale
+        // without adding every prompt to the i18n catalogues.
+        const PROMPT_SITE_LINES = {
+          vi: "Truy cập website https://tkst.nvduc.dev.",
+          en: "Visit the website https://tkst.nvduc.dev."
+        };
 
         let loadedPrompts = [];
 
+        function promptSiteLine() {
+          return PROMPT_SITE_LINES[window.I18n.locale] || PROMPT_SITE_LINES.vi;
+        }
+
+        function promptText(prompt) {
+          const en = window.I18n.locale === "en" ? prompt.en : null;
+          return {
+            group: en?.group || prompt.group,
+            title: en?.title || prompt.title,
+            content: en?.content || prompt.content
+          };
+        }
+
         function promptContext() {
           const now = hanoiDateTime(new Date());
+          const english = window.I18n.locale === "en";
           const formatPromptDate = (date) => {
             const [year, month, day] = date.split("-");
             return `${day}/${month}/${year.slice(-2)}`;
           };
           const selectedDate = state.filters.date || now.date;
           const timeContext = state.live
-            ? `Thời điểm hiện tại: ${now.time} ${formatPromptDate(now.date)}.`
-            : `Thời điểm dự kiến: ${formatPromptDate(selectedDate)}.`;
+            ? english
+              ? `Current time: ${now.time} ${formatPromptDate(now.date)}.`
+              : `Thời điểm hiện tại: ${now.time} ${formatPromptDate(now.date)}.`
+            : english
+              ? `Planned date: ${formatPromptDate(selectedDate)}.`
+              : `Thời điểm dự kiến: ${formatPromptDate(selectedDate)}.`;
           const gpsOrigin = state.origin?.id === "gps" ? state.origin : null;
           const center = map.getCenter();
           const locationContext = gpsOrigin
-            ? `Vị trí của mình tại ${gpsOrigin.lat.toFixed(5)}, ${gpsOrigin.lng.toFixed(5)}.`
+            ? english
+              ? `My location is ${gpsOrigin.lat.toFixed(5)}, ${gpsOrigin.lng.toFixed(5)}.`
+              : `Vị trí của mình tại ${gpsOrigin.lat.toFixed(5)}, ${gpsOrigin.lng.toFixed(5)}.`
             : state.origin?.id === "map"
-              ? `Địa điểm trên bản đồ đã chọn: ${state.origin.lat.toFixed(5)}, ${state.origin.lng.toFixed(5)}.`
-              : `Tâm bản đồ ở ${center.lat.toFixed(5)}, ${center.lng.toFixed(5)}.`;
+              ? english
+                ? `Selected map location: ${state.origin.lat.toFixed(5)}, ${state.origin.lng.toFixed(5)}.`
+                : `Địa điểm trên bản đồ đã chọn: ${state.origin.lat.toFixed(5)}, ${state.origin.lng.toFixed(5)}.`
+              : english
+                ? `Map centre is at ${center.lat.toFixed(5)}, ${center.lng.toFixed(5)}.`
+                : `Tâm bản đồ ở ${center.lat.toFixed(5)}, ${center.lng.toFixed(5)}.`;
           const selectedEvent = state.selectedEventId ? eventById[state.selectedEventId] : null;
           return {
             timeContext,
             locationContext,
-            event: selectedEvent?.title || "[tên hoạt động bạn quan tâm]",
+            event: selectedEvent?.title || (english ? "[the event you are interested in]" : "[tên hoạt động bạn quan tâm]"),
             eventDetailsTask: selectedEvent
-              ? `Tìm hiểu hoạt động "${selectedEvent.title}"`
-              : "Hỏi mình về hoạt động mình muốn biết"
+              ? english
+                ? `Find out about "${selectedEvent.title}"`
+                : `Tìm hiểu hoạt động "${selectedEvent.title}"`
+              : english
+                ? "Ask me about the event I want to know about"
+                : "Hỏi mình về hoạt động mình muốn biết"
           };
         }
 
-        const PROMPT_SITE_LINE = "Truy cập website https://tkst.nvduc.dev.";
-        const PROMPT_EDITS_KEY = "tkst:prompt-edits:v1";
+        const PROMPT_EDITS_KEY = "tkst:prompt-edits:v2";
+        const PROMPT_EDITS_LEGACY_KEY = "tkst:prompt-edits:v1";
+
+        // Edits are kept per locale: the Vietnamese and English bodies are different
+        // text, so an edit to one must not replace the other.
+        function promptEditKey(id) {
+          return `${window.I18n.locale}:${id}`;
+        }
+
+        function hasPromptEdit(id) {
+          return Object.hasOwn(promptEdits, promptEditKey(id));
+        }
 
         function loadPromptEdits() {
           try {
             const stored = JSON.parse(localStorage.getItem(PROMPT_EDITS_KEY) || "{}");
-            if (!stored || typeof stored !== "object" || Array.isArray(stored)) return {};
-            return Object.fromEntries(Object.entries(stored).filter(([, value]) => typeof value === "string"));
+            const edits = stored && typeof stored === "object" && !Array.isArray(stored)
+              ? Object.fromEntries(Object.entries(stored).filter(([, value]) => typeof value === "string"))
+              : {};
+            // v1 stored one body per id; those were all Vietnamese.
+            const legacy = JSON.parse(localStorage.getItem(PROMPT_EDITS_LEGACY_KEY) || "{}");
+            if (legacy && typeof legacy === "object" && !Array.isArray(legacy)) {
+              Object.entries(legacy).forEach(([id, value]) => {
+                if (typeof value === "string" && !Object.hasOwn(edits, `vi:${id}`)) edits[`vi:${id}`] = value;
+              });
+            }
+            return edits;
           } catch {
             return {};
           }
@@ -3040,58 +3094,79 @@
         let promptEdits = loadPromptEdits();
 
         function savePromptEdit(id, value) {
+          const key = promptEditKey(id);
           const text = String(value ?? "");
-          if (text.trim()) promptEdits[id] = text;
-          else delete promptEdits[id];
+          if (text.trim()) promptEdits[key] = text;
+          else delete promptEdits[key];
           try { localStorage.setItem(PROMPT_EDITS_KEY, JSON.stringify(promptEdits)); } catch { /* storage blocked */ }
-          return Object.hasOwn(promptEdits, id);
+          return Object.hasOwn(promptEdits, key);
         }
 
         // The website sentence is generated by the page so the AI always knows where to
         // look; only what follows is editable.
         function promptContextLine() {
           const context = promptContext();
-          return `${PROMPT_SITE_LINE} ${context.timeContext} ${context.locationContext}`;
+          return `${promptSiteLine()} ${context.timeContext} ${context.locationContext}`;
         }
 
         function promptDefaultBody(prompt) {
           const context = promptContext();
-          let content = prompt.content
-            .replace(PROMPT_SITE_LINE, "")
-            .replace(/\n- Thời điểm hiện tại: \{\{TIME\}\}\./g, "")
-            .replaceAll("gần {{LOCATION}}", "quanh địa điểm trên")
-            .replaceAll("{{LOCATION}}", "địa điểm trên")
+          const english = window.I18n.locale === "en";
+          let content = promptText(prompt).content
+            .replace(promptSiteLine(), "")
+            .replace(english ? /\n- Current time: \{\{TIME\}\}\./g : /\n- Thời điểm hiện tại: \{\{TIME\}\}\./g, "")
+            .replaceAll(english ? "near {{LOCATION}}" : "gần {{LOCATION}}", english ? "near the location above" : "quanh địa điểm trên")
+            .replaceAll("{{LOCATION}}", english ? "the location above" : "địa điểm trên")
             .replaceAll("{{EVENT}}", context.event)
             .replaceAll("{{EVENT_DETAILS_TASK}}", context.eventDetailsTask)
             .replaceAll("{{EVENT_DETAILS_FOLLOWUP}}", "");
 
           if (!state.live && prompt.id !== "prompt-event-details") {
-            content = content
-              .replaceAll("còn mở hoặc sắp bắt đầu", "có lịch diễn ra vào ngày đã chọn")
-              .replaceAll("còn mở trong hôm nay", "có lịch hoạt động vào ngày đã chọn")
-              .replaceAll("còn mở hôm nay", "có lịch hoạt động vào ngày đã chọn")
-              .replaceAll("còn xem được hôm nay", "có thể xem vào ngày đã chọn")
-              .replaceAll("diễn ra hôm nay mà mình còn kịp tham gia", "diễn ra vào ngày đã chọn mà mình có thể tham gia")
-              .replaceAll("còn diễn ra sau thời điểm này", "diễn ra vào ngày đã chọn")
-              .replaceAll("có thể xem từ bây giờ trở đi", "có thể xem vào ngày đã chọn")
-              .replaceAll("có thể xem từ bây giờ", "có thể xem vào ngày đã chọn")
-              .replaceAll("từ bây giờ trở đi", "vào ngày đã chọn")
-              .replaceAll("có thể ghé ngay hoặc trong một tiếng tới", "có thể ghé vào ngày đã chọn")
-              .replaceAll("còn kịp tham gia", "có thể tham gia vào ngày đã chọn")
-              .replaceAll("còn kịp xem", "có thể xem vào ngày đã chọn")
-              .replaceAll("đang diễn ra hay sắp bắt đầu", "có lịch diễn ra")
-              .replaceAll("đang diễn ra hoặc sắp bắt đầu", "có lịch diễn ra")
-              .replaceAll("đang diễn ra", "diễn ra")
-              .replaceAll("tối nay", "buổi tối ngày đã chọn")
-              .replaceAll("hôm nay", "ngày đã chọn")
-              .replaceAll("còn mở", "có lịch mở cửa");
+            const replacements = english
+              ? [
+                  ["still open or about to start", "scheduled on the selected date"],
+                  ["still running after this time", "scheduled on the selected date"],
+                  ["can still be seen today", "can be seen on the selected date"],
+                  ["can still catch today", "can catch on the selected date"],
+                  ["still open today", "scheduled on the selected date"],
+                  ["still open", "scheduled on the selected date"],
+                  ["happening today", "happening on the selected date"],
+                  ["running today", "running on the selected date"],
+                  ["are on or about to start", "have scheduled times"],
+                  ["from now on", "on the selected date"],
+                  ["right away or within the next hour", "on the selected date"],
+                  ["tonight", "on the evening of the selected date"],
+                  ["today's", "the selected date's"],
+                  ["today", "on the selected date"]
+                ]
+              : [
+                  ["còn mở hoặc sắp bắt đầu", "có lịch diễn ra vào ngày đã chọn"],
+                  ["còn mở trong hôm nay", "có lịch hoạt động vào ngày đã chọn"],
+                  ["còn mở hôm nay", "có lịch hoạt động vào ngày đã chọn"],
+                  ["còn xem được hôm nay", "có thể xem vào ngày đã chọn"],
+                  ["diễn ra hôm nay mà mình còn kịp tham gia", "diễn ra vào ngày đã chọn mà mình có thể tham gia"],
+                  ["còn diễn ra sau thời điểm này", "diễn ra vào ngày đã chọn"],
+                  ["có thể xem từ bây giờ trở đi", "có thể xem vào ngày đã chọn"],
+                  ["có thể xem từ bây giờ", "có thể xem vào ngày đã chọn"],
+                  ["từ bây giờ trở đi", "vào ngày đã chọn"],
+                  ["có thể ghé ngay hoặc trong một tiếng tới", "có thể ghé vào ngày đã chọn"],
+                  ["còn kịp tham gia", "có thể tham gia vào ngày đã chọn"],
+                  ["còn kịp xem", "có thể xem vào ngày đã chọn"],
+                  ["đang diễn ra hay sắp bắt đầu", "có lịch diễn ra"],
+                  ["đang diễn ra hoặc sắp bắt đầu", "có lịch diễn ra"],
+                  ["đang diễn ra", "diễn ra"],
+                  ["tối nay", "buổi tối ngày đã chọn"],
+                  ["hôm nay", "ngày đã chọn"],
+                  ["còn mở", "có lịch mở cửa"]
+                ];
+            for (const [from, to] of replacements) content = content.replaceAll(from, to);
           }
 
           return content.trim();
         }
 
         function promptBodyText(prompt) {
-          const edited = promptEdits[prompt.id];
+          const edited = promptEdits[promptEditKey(prompt.id)];
           return typeof edited === "string" ? edited : promptDefaultBody(prompt);
         }
 
@@ -3116,7 +3191,7 @@
             const context = document.querySelector(`#${prompt.id}-context span`);
             if (context) context.textContent = contextLine;
             const textarea = document.getElementById(prompt.id);
-            const edited = Object.hasOwn(promptEdits, prompt.id);
+            const edited = hasPromptEdit(prompt.id);
             if (textarea && !edited) textarea.value = promptDefaultBody(prompt);
             markPromptEdited(prompt.id, edited);
           });
@@ -3259,12 +3334,12 @@
           });
           [...groups.entries()]
             .sort(([a], [b]) => PROMPT_GROUP_ORDER.indexOf(a) - PROMPT_GROUP_ORDER.indexOf(b))
-            .forEach(([groupName, groupPrompts]) => {
+            .forEach(([, groupPrompts]) => {
                 const group = document.createElement("section");
                 group.className = "ai-prompt-group";
                 const heading = document.createElement("h3");
                 heading.className = "ai-prompt-group-title";
-                heading.textContent = groupName;
+                heading.textContent = promptText(groupPrompts[0]).group;
                 const groupList = document.createElement("div");
                 groupList.className = "ai-prompt-group-list";
                 group.append(heading, groupList);
@@ -3276,7 +3351,7 @@
                   const head = document.createElement("div");
                   head.className = "ai-prompt-head";
                   const title = document.createElement("strong");
-                  title.textContent = prompt.title;
+                  title.textContent = promptText(prompt).title;
 
                   const tools = document.createElement("div");
                   tools.className = "ai-prompt-tools";
@@ -3284,7 +3359,7 @@
                   reset.type = "button";
                   reset.className = "ai-prompt-reset";
                   reset.dataset.resetPrompt = prompt.id;
-                  reset.hidden = !Object.hasOwn(promptEdits, prompt.id);
+                  reset.hidden = !hasPromptEdit(prompt.id);
                   reset.setAttribute("aria-label", t("prompts.resetAria"));
                   reset.innerHTML = `<i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>${t("prompts.reset")}</span>`;
                   const copy = document.createElement("button");
@@ -3310,9 +3385,9 @@
                   textarea.className = "ai-prompt-text";
                   textarea.id = prompt.id;
                   textarea.spellcheck = false;
-                  textarea.setAttribute("aria-label", t("prompts.questionAria", { title: prompt.title }));
+                  textarea.setAttribute("aria-label", t("prompts.questionAria", { title: promptText(prompt).title }));
                   textarea.value = promptBodyText(prompt);
-                  if (Object.hasOwn(promptEdits, prompt.id)) textarea.classList.add("is-edited");
+                  if (hasPromptEdit(prompt.id)) textarea.classList.add("is-edited");
                   textarea.addEventListener("input", () => {
                     const edited = savePromptEdit(prompt.id, textarea.value);
                     markPromptEdited(prompt.id, edited);
@@ -3350,8 +3425,11 @@
             const response = await fetch("prompts.json", { cache: "no-cache" });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const prompts = await response.json();
+            const validContent = (value) => typeof value === "string" &&
+              (value.startsWith(PROMPT_SITE_LINES.vi) || value.startsWith(PROMPT_SITE_LINES.en));
             if (!Array.isArray(prompts) || prompts.some((prompt) =>
-              !prompt.id || !prompt.group || !prompt.title || !prompt.content.startsWith("Truy cập website ")
+              !prompt.id || !prompt.group || !prompt.title || !validContent(prompt.content) ||
+              (prompt.en && (!prompt.en.group || !prompt.en.title || !validContent(prompt.en.content)))
             )) throw new Error("Invalid prompt list");
             loadedPrompts = prompts;
             renderPrompts(prompts);
