@@ -20,7 +20,18 @@ const base = baseArgIndex > -1 ? process.argv[baseArgIndex + 1].replace(/\/$/, "
 const abs = (path) => (base ? `${base}/${path}` : `/${path}`);
 
 const data = JSON.parse(await readFile(join(src, "events.json"), "utf8"));
-const { festival, clusters, places, events, presets } = data;
+const { clusters, places, events, presets } = data;
+// The feed is generic: the date range comes from the events, and the optional
+// festival block is only used to name the current source.
+const eventDates = events
+  .flatMap((event) => [event.date, event.dateEnd || event.date])
+  .filter(Boolean)
+  .sort();
+const festival = {
+  name: data.festival?.name || "",
+  start: data.festival?.start || eventDates[0],
+  end: data.festival?.end || eventDates[eventDates.length - 1]
+};
 
 const placeById = new Map(places.map((p) => [p.id, p]));
 const clusterName = (id) => clusters[id]?.name ?? id;
@@ -31,6 +42,7 @@ const formatDate = (start, end) =>
 const formatDays = (e) =>
   e.days && e.days.length ? e.days.join(", ") : formatDate(e.date, e.dateEnd);
 const oneLine = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+const sourceNote = festival.name ? ` Nguồn dữ liệu hiện tại: ${oneLine(festival.name)}.` : "";
 const cell = (text) => oneLine(text).replace(/\|/g, "\\|");
 const venue = (e) => placeById.get(e.placeId)?.name || e.officialVenue || e.placeId;
 const address = (e) => placeById.get(e.placeId)?.address || "";
@@ -175,11 +187,11 @@ const clusterCounts = Object.keys(clusters)
   .join(", ");
 
 const header = [
-  `# ${festival.name}`,
+  "# Quanh Hà Nội — lịch sự kiện",
   "",
-  `> ${oneLine(festival.name)} — ${events.length} hoạt động tại ${places.length} địa điểm, ${festival.start} đến ${festival.end}, Hà Nội.`,
+  `> Sự kiện quanh Hà Nội, ${festival.start} đến ${festival.end}: ${events.length} hoạt động tại ${places.length} địa điểm.${sourceNote}`,
   "> Giờ theo Asia/Ho_Chi_Minh (UTC+7). Ngày theo định dạng YYYY-MM-DD.",
-  `> Bản văn bản máy đọc của ${base || "trang bản đồ lễ hội"}.`,
+  `> Bản văn bản máy đọc của ${base || "trang bản đồ sự kiện"}.`,
   "",
   "## Tóm tắt",
   "",
@@ -255,7 +267,7 @@ const details = [
       ...(e.lineup?.length ? [`- Lịch biểu diễn: ${lineupRows(e).join("; ")}`] : []),
       `- Địa điểm: ${venue(e)}${place?.kind ? ` (${place.kind})` : ""} · Cụm: ${clusterName(e.clusterId)}`,
       `- Loại: ${typeLabel(e)} · Nhịp: ${pace(e)}`,
-      e.spotlight ? "- Điểm nhấn: suất đặc biệt của lễ hội" : null,
+      e.spotlight ? "- Điểm nhấn: suất đặc biệt của sự kiện" : null,
       `- Mô tả: ${oneLine(e.description)}`,
       quote ? `- Trích nguồn${quote.truncated ? " (còn nữa)" : ""}: ${quote.text}` : null,
       e.officialVenue && e.officialVenue !== venue(e) ? `- Khu vực theo ban tổ chức: ${e.officialVenue}` : null,
@@ -272,9 +284,9 @@ const markdown = [...header, ...table, ...placesSection, ...presetsSection, ...d
 await writeFile(join(src, "index.md"), `${markdown.trimEnd()}\n`, "utf8");
 
 const llms = [
-  `# ${festival.name}`,
+  "# Quanh Hà Nội — lịch sự kiện",
   "",
-  `> ${oneLine(festival.name)}, ${festival.start} đến ${festival.end}: ${events.length} hoạt động tại ${places.length} địa điểm ở Hà Nội.`,
+  `> Sự kiện quanh Hà Nội, ${festival.start} đến ${festival.end}: ${events.length} hoạt động tại ${places.length} địa điểm.${sourceNote}`,
   "",
   "## Hướng dẫn tạo lộ trình",
   "",
@@ -286,8 +298,8 @@ const llms = [
   "",
   "## Files",
   "",
-  `- [index.md](${abs("index.md")}): toàn bộ lịch, loại hình, địa điểm, mô tả và một đoạn trích nội dung gốc của ban tổ chức, ở dạng Markdown. Dùng bản này để trả lời câu hỏi về lễ hội.`,
-  `- [prompts.json](${abs("prompts.json")}): danh sách prompt gợi ý sẵn, mỗi mục có tiêu đề và nội dung, kèm bản tiếng Anh trong trường \`en\`, để hỏi một AI agent về lễ hội.`,
+  `- [index.md](${abs("index.md")}): toàn bộ lịch, loại hình, địa điểm, mô tả và một đoạn trích nội dung gốc của ban tổ chức, ở dạng Markdown. Dùng bản này để trả lời câu hỏi về sự kiện.`,
+  `- [prompts.json](${abs("prompts.json")}): danh sách prompt gợi ý sẵn, mỗi mục có tiêu đề và nội dung, kèm bản tiếng Anh trong trường \`en\`, để hỏi một AI agent về sự kiện.`,
   "",
   "## Cách đọc",
   "",
@@ -344,8 +356,8 @@ const wrapperPage = ({ title, source, body }) => `<!doctype html>
 `;
 
 const wrappers = [
-  { source: "index.md", title: "Lễ hội Thiết kế Sáng tạo Hà Nội 2026 — bản Markdown", text: markdown },
-  { source: "llms.txt", title: "Lễ hội Thiết kế Sáng tạo Hà Nội 2026 — chỉ mục cho AI agent", text: llms },
+  { source: "index.md", title: "Quanh Hà Nội — bản Markdown", text: markdown },
+  { source: "llms.txt", title: "Quanh Hà Nội — chỉ mục cho AI agent", text: llms },
 ];
 for (const { source, title, text } of wrappers) {
   const html = wrapperPage({ title, source, body: escapeHtml(text) });

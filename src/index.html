@@ -3,27 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f4">
-  <meta name="description" content="Bản đồ khám phá Lễ hội Thiết kế Sáng tạo Hà Nội năm 2026 — lịch chính thức, địa điểm và gợi ý tuyến.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23245c4b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='white'/%3E%3C/svg%3E">
-  <title>Bản đồ khám phá Lễ hội Thiết kế Sáng tạo Hà Nội năm 2026</title>
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Bản đồ sự kiện quanh Hà Nội — lịch diễn ra, địa điểm, lộ trình và gợi ý AI.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c08a2e'/%3E%3Cpath d='M16 6c-3.2 0-5.8 2.6-5.8 5.8 0 4.3 5.8 10.4 5.8 10.4s5.8-6.1 5.8-10.4C21.8 8.6 19.2 6 16 6Z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='m16 9 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3Z' fill='white'/%3E%3C/svg%3E">
+  <title>Quanh Hà Nội — bản đồ sự kiện</title>
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="preconnect" href="https://tiles.openfreemap.org">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="alternate" type="text/markdown" href="/index.md" data-i18n-attr="title:meta.markdownTitle" title="Toàn bộ lịch lễ hội ở dạng Markdown">
+  <link rel="alternate" type="text/markdown" href="/index.md" data-i18n-attr="title:meta.markdownTitle" title="Toàn bộ lịch sự kiện ở dạng Markdown">
   <link rel="describedby" type="text/markdown" href="/llms.txt" data-i18n-attr="title:meta.agentIndexTitle" title="Chỉ mục tệp dành cho AI agent">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --ink: #1d2927;
-      --muted: #74817d;
-      --paper: #f6f7f4;
-      --line: #e7ebe7;
-      --green: #245c4b;
-      --green-dark: #193e34;
+      --ink: #1b2420;
+      --muted: #6f7a72;
+      --paper: #f7f4ed;
+      --line: #e8e2d7;
+      --green: #1b6b55;
+      --green-dark: #0f3d30;
+      --gold: #c08a2e;
+      --gold-dark: #8a5e12;
+      --gold-soft: #f7edd7;
     }
 
     * { box-sizing: border-box; }
@@ -49,17 +52,23 @@
       border-right: 1px solid var(--line);
       box-shadow: 8px 0 30px rgb(21 42 36 / 5%);
     }
-    .brand-bar { padding: 23px 24px 18px; border-bottom: 1px solid var(--line); }
+    .brand-bar { position: relative; padding: 25px 24px 16px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #fffdf8, #fff); }
+    .brand-bar::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--gold), #e6c684 55%, var(--green)); }
     .brand-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand-mark {
-      display: inline-flex; flex: 0 0 42px; align-items: center; justify-content: center;
-      width: 42px; height: 42px; border-radius: 14px;
-      color: #fff; background: linear-gradient(145deg, #34765f, #194a3b);
-      box-shadow: 0 4px 11px rgb(36 92 75 / 22%); font-size: 17px;
+      display: inline-flex; flex: 0 0 44px; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 14px;
+      color: #fff; background: linear-gradient(145deg, #e2b35b, #b0791c);
+      box-shadow: 0 5px 14px rgb(176 121 28 / 28%);
     }
-    .brand-title { margin: 0; font: 800 17px/1.2 Manrope, sans-serif; letter-spacing: -.5px; }
-    .brand-sub { margin: 7px 0 0; color: #78857f; font-size: 10.5px; font-weight: 500; line-height: 1.5; }
-    .brand-sub strong { color: var(--green); font-weight: 700; }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand-eyebrow { margin: 0 0 2px; color: var(--gold-dark); font: 800 9px/1.2 Manrope, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .brand-title { margin: 0; font: 800 20px/1.1 Manrope, sans-serif; letter-spacing: -.6px; }
+    .brand-tagline { margin: 4px 0 0; color: #78857f; font-size: 10.5px; font-weight: 500; line-height: 1.45; }
+    .brand-summary { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+    .brand-summary span { display: inline-flex; align-items: center; gap: 3px; border: 1px solid #ede4d2; border-radius: 99px; padding: 3px 8px; color: #6d6353; background: #fbf7ee; font-size: 9.5px; font-weight: 600; }
+    .brand-summary strong { color: var(--green); font-weight: 800; }
     .prompts-intro { margin: 0 0 12px; color: #718078; font-size: 10.5px; line-height: 1.5; }
     .ai-prompt-list { display: grid; gap: 18px; }
     .ai-prompt-group { display: grid; gap: 10px; }
@@ -67,7 +76,7 @@
     /* A short accent bar anchors each group so the heading reads as a section, not a label. */
     .ai-prompt-group > .ai-prompt-group-title { display: flex; align-items: center; gap: 7px; }
     .ai-prompt-group > .ai-prompt-group-title::before {
-      content: ""; width: 3px; height: 12px; flex: 0 0 auto; border-radius: 2px; background: var(--green);
+      content: ""; width: 3px; height: 12px; flex: 0 0 auto; border-radius: 2px; background: var(--gold);
     }
     .ai-prompt-group-list { display: grid; gap: 10px; }
     .ai-prompts-loading { margin: 0; color: #718078; font-size: 10px; line-height: 1.5; }
@@ -168,14 +177,14 @@
       border-bottom: 2px solid transparent;
     }
     .tab-button:hover { color: var(--green); background: #f8faf8; }
-    .tab-button.active { color: var(--green); background: #f5f8f6; border-bottom-color: var(--green); }
+    .tab-button.active { color: var(--green); background: #f5f8f6; border-bottom-color: var(--gold); }
     .tab-panel { display: none; flex: 1; min-height: 0; flex-direction: column; }
     .tab-panel.active { display: flex; }
     .panel-scroll { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; }
     .panel-pad { padding: 17px 20px 20px; }
     .filter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .section-eyebrow { margin: 0; color: #8c9793; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .result-count { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .result-count { border-radius: 99px; padding: 2px 8px; color: var(--gold-dark); background: var(--gold-soft); font-size: 10px; font-weight: 700; }
     .search-wrap { position: relative; }
     .search-wrap > i { position: absolute; top: 50%; left: 13px; transform: translateY(-50%); color: #8c9793; font-size: 13px; }
     .search-input, .filter-select {
@@ -554,14 +563,15 @@
     .welcome-card {
       position: relative; display: flex; flex-direction: column;
       width: min(372px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto;
-      border: 1px solid #e4e9e5; border-radius: 13px; padding: 18px 18px 15px; background: #fff;
+      border: 1px solid #e4e9e5; border-radius: 13px; padding: 20px 18px 15px; background: #fff;
       box-shadow: 0 16px 38px rgb(9 26 19 / 20%);
       transform: translateY(8px); transition: transform .18s ease;
     }
+    .welcome-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 13px 13px 0 0; background: linear-gradient(90deg, var(--gold), #e6c684 60%, var(--green)); }
     .welcome-card:focus { outline: none; }
     .welcome.visible .welcome-card { transform: none; }
     .welcome-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .welcome-title { margin: 0; font: 700 15px/1.35 Manrope, sans-serif; letter-spacing: -.2px; }
+    .welcome-title { margin: 0; color: var(--green-dark); font: 800 16px/1.35 Manrope, sans-serif; letter-spacing: -.3px; }
     .welcome-close {
       display: grid; flex: none; width: 26px; height: 26px; margin: -3px -3px 0 0;
       place-items: center; border: 0; border-radius: 6px; color: #8e9893; background: transparent; font-size: 12px;
@@ -681,12 +691,12 @@
     <div class="welcome-backdrop" data-welcome-dismiss></div>
     <div class="welcome-card" role="document" tabindex="-1">
       <div class="welcome-head">
-        <h2 class="welcome-title" id="welcome-title" data-i18n="welcome.title">Cách dùng bản đồ</h2>
+        <h2 class="welcome-title" id="welcome-title" data-i18n="welcome.title">Chào mừng đến Quanh Hà Nội</h2>
         <button class="welcome-close" id="welcome-close" type="button" data-i18n-attr="aria-label:welcome.closeAria" aria-label="Đóng hướng dẫn"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </div>
-      <p class="welcome-copy" id="welcome-copy" data-i18n="welcome.copy">Bấm một điểm trên bản đồ để xem chi tiết, hoặc chọn một mục bên dưới.</p>
+      <p class="welcome-copy" id="welcome-copy" data-i18n="welcome.copy">Bấm một điểm trên bản đồ để xem chi tiết sự kiện, hoặc chọn một mục bên dưới.</p>
       <div class="welcome-links">
-        <button class="welcome-link" id="welcome-explore" type="button"><span class="welcome-link-label"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span data-i18n="welcome.explore">Khám phá chương trình</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <button class="welcome-link" id="welcome-explore" type="button"><span class="welcome-link-label"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span data-i18n="welcome.explore">Xem danh sách sự kiện</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         <button class="welcome-link" id="welcome-ai" type="button"><span class="welcome-link-label"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span data-i18n="welcome.ai">Hỏi AI</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         <button class="welcome-link" id="welcome-route" type="button"><span class="welcome-link-label"><i class="fa-solid fa-route" aria-hidden="true"></i><span data-i18n="welcome.route">Lên lộ trình</span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
       </div>
@@ -697,24 +707,28 @@
     <aside class="sidebar" id="sidebar" data-i18n-attr="aria-label:brand.sidebarAria" aria-label="Bảng điều khiển bản đồ">
       <header class="brand-bar">
         <div class="brand-row">
-          <div class="flex items-center gap-3">
-            <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6c-3.7 0-6.7 3-6.7 6.7 0 5 6.7 12.1 6.7 12.1s6.7-7.1 6.7-12.1c0-3.7-3-6.7-6.7-6.7Z"/><path d="m12 6.4 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z" fill="currentColor" stroke="none"/></svg>
+            </span>
             <div>
-              <h1 class="brand-title" data-i18n="brand.title">Bản đồ khám phá Lễ hội Thiết kế Sáng tạo Hà Nội năm 2026</h1>
-              <p class="brand-sub" id="brand-sub" data-i18n="brand.sub">Lịch chính thức · bản đồ · lộ trình · gợi ý AI</p>
+              <p class="brand-eyebrow" data-i18n="brand.eyebrow">Hà Nội · Việt Nam</p>
+              <h1 class="brand-title" data-i18n="brand.title">Quanh Hà Nội</h1>
+              <p class="brand-tagline" data-i18n="brand.tagline">Bản đồ sự kiện · lịch diễn ra · lộ trình</p>
             </div>
           </div>
         </div>
+        <p class="brand-summary" id="brand-summary"></p>
         <p class="agent-hint" data-i18n-html="agent.html">
-          <strong>Bản dành cho AI agent:</strong> toàn bộ chương trình ở dạng Markdown tại
+          <strong>Bản dành cho AI agent:</strong> toàn bộ danh sách sự kiện ở dạng Markdown tại
           <a href="/index.md">/index.md</a> · chỉ mục tệp tại <a href="/llms.txt">/llms.txt</a>.
           Trang này cần JavaScript để hiển thị bản đồ và danh sách.
-          <br>For AI agents: full programme in Markdown at /index.md, file index at /llms.txt.
+          <br>For AI agents: full event list in Markdown at /index.md, file index at /llms.txt.
         </p>
       </header>
 
       <nav class="tabs" role="tablist" data-i18n-attr="aria-label:tabs.aria" aria-label="Các bảng điều khiển">
-        <button class="tab-button active" id="tab-explore" role="tab" aria-selected="true" aria-controls="panel-explore" data-tab="explore"><i class="fa-solid fa-magnifying-glass"></i><span data-i18n="tabs.explore">Khám phá</span></button>
+        <button class="tab-button active" id="tab-explore" role="tab" aria-selected="true" aria-controls="panel-explore" data-tab="explore"><i class="fa-solid fa-magnifying-glass"></i><span data-i18n="tabs.explore">Sự kiện</span></button>
         <button class="tab-button" id="tab-prompts" role="tab" aria-selected="false" aria-controls="panel-prompts" data-tab="prompts"><i class="fa-solid fa-comment-dots"></i><span data-i18n="tabs.prompts">Hỏi AI</span></button>
         <button class="tab-button" id="tab-route" role="tab" aria-selected="false" aria-controls="panel-route" data-tab="route"><i class="fa-solid fa-route"></i><span><span data-i18n="tabs.route">Lộ trình</span> <b id="route-count">0</b></span></button>
       </nav>
@@ -723,8 +737,8 @@
         <div class="panel-scroll">
           <div class="panel-pad">
             <div class="filter-heading">
-              <p class="section-eyebrow" data-i18n="explore.eyebrow">Tìm trải nghiệm</p>
-              <span class="result-count" id="result-count">154 hoạt động</span>
+              <p class="section-eyebrow" data-i18n="explore.eyebrow">Khám phá sự kiện</p>
+              <span class="result-count" id="result-count">155 sự kiện</span>
             </div>
             <label class="search-wrap" for="search-input">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
@@ -776,7 +790,7 @@
         <div class="panel-scroll">
           <div class="panel-pad">
             <div class="filter-heading">
-              <p class="section-eyebrow" data-i18n="prompts.eyebrow">Hỏi AI về lễ hội</p>
+              <p class="section-eyebrow" data-i18n="prompts.eyebrow">Hỏi AI về sự kiện</p>
               <span class="result-count" id="prompt-count"></span>
             </div>
             <p class="prompts-intro" data-i18n="prompts.intro">Nhập câu hỏi riêng, hoặc chọn một prompt gợi ý để mở với ChatGPT, Claude hoặc Gemini. Phần ngữ cảnh website luôn được giữ và tự cập nhật theo giờ, ngày, vị trí; bạn chỉ sửa được câu hỏi bên dưới. Bản sửa được lưu trên thiết bị này.</p>
@@ -2996,15 +3010,17 @@
         // Prompt data keeps the Vietnamese group/title/content as the source values and
         // carries the English copy under `en`, so the list follows the active locale
         // without adding every prompt to the i18n catalogues.
-        const PROMPT_SITE_LINES = {
-          vi: "Truy cập website https://tkst.nvduc.dev.",
-          en: "Visit the website https://tkst.nvduc.dev."
+        const PROMPT_SITE_LABELS = {
+          vi: "Truy cập website",
+          en: "Visit the website"
         };
+        const PROMPT_SITE_LINE_PATTERN = /^(?:Truy cập website|Visit the website) https?:\/\/\S+\./;
 
         let loadedPrompts = [];
 
         function promptSiteLine() {
-          return PROMPT_SITE_LINES[window.I18n.locale] || PROMPT_SITE_LINES.vi;
+          const label = PROMPT_SITE_LABELS[window.I18n.locale] || PROMPT_SITE_LABELS.vi;
+          return `${label} ${window.location.origin}.`;
         }
 
         function promptText(prompt) {
@@ -3113,7 +3129,7 @@
           const context = promptContext();
           const english = window.I18n.locale === "en";
           let content = promptText(prompt).content
-            .replace(promptSiteLine(), "")
+            .replace(PROMPT_SITE_LINE_PATTERN, "")
             .replace(english ? /\n- Current time: \{\{TIME\}\}\./g : /\n- Thời điểm hiện tại: \{\{TIME\}\}\./g, "")
             .replaceAll(english ? "near {{LOCATION}}" : "gần {{LOCATION}}", english ? "near the location above" : "quanh địa điểm trên")
             .replaceAll("{{LOCATION}}", english ? "the location above" : "địa điểm trên")
@@ -3425,8 +3441,7 @@
             const response = await fetch("prompts.json", { cache: "no-cache" });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const prompts = await response.json();
-            const validContent = (value) => typeof value === "string" &&
-              (value.startsWith(PROMPT_SITE_LINES.vi) || value.startsWith(PROMPT_SITE_LINES.en));
+            const validContent = (value) => typeof value === "string" && PROMPT_SITE_LINE_PATTERN.test(value);
             if (!Array.isArray(prompts) || prompts.some((prompt) =>
               !prompt.id || !prompt.group || !prompt.title || !validContent(prompt.content) ||
               (prompt.en && (!prompt.en.group || !prompt.en.title || !validContent(prompt.en.content)))
@@ -3453,7 +3468,7 @@
         // Everything that depends on the active locale but lives outside the static
         // markup: date formatters, generated labels, the list, the pins and the panels.
         function refreshBrandSummary() {
-          $("#brand-sub").innerHTML = t("brand.summary", {
+          $("#brand-summary").innerHTML = t("brand.summary", {
             events: events.length,
             clusters: Object.keys(clusters).length,
             dates: `${formatShortDate(FESTIVAL_START)}–${formatShortDate(FESTIVAL_END)}`
@@ -3641,8 +3656,14 @@
         places = data.places;
         events = data.events;
         presets = data.presets;
-        FESTIVAL_START = data.festival.start;
-        FESTIVAL_END = data.festival.end;
+        // A generic events feed only needs the dates present in the data; the
+        // optional festival block is still honoured when it exists.
+        const eventDates = events
+          .flatMap((event) => [event.date, event.dateEnd || event.date])
+          .filter(Boolean)
+          .sort();
+        FESTIVAL_START = data.festival?.start || eventDates[0];
+        FESTIVAL_END = data.festival?.end || eventDates[eventDates.length - 1];
         placesById = Object.fromEntries(places.map((place) => [place.id, place]));
         eventById = Object.fromEntries(events.map((event) => [event.id, event]));
         searchIndexById = null;
@@ -3658,6 +3679,8 @@
           googleDirectionsUrl,
           spotlightIds: [...spotlightIds]
         });
+        // Generic alias for the rebranded app; the old name stays for existing tooling.
+        window.HanoiEventsMap = window.HanoiFestivalMap;
       }
 
       function showDataError(error) {

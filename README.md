@@ -1,6 +1,6 @@
-# Bản đồ Lễ hội Thiết kế Sáng tạo Hà Nội 2026
+# Quanh Hà Nội — bản đồ sự kiện
 
-Bản đồ tổng hợp các hoạt động thuộc **Lễ hội Thiết kế Sáng tạo Hà Nội 2026** (13–28/11/2026), giúp bạn dễ dàng tìm kiếm địa điểm, khám phá các chương trình và lên lịch trình tham quan.
+Bản đồ tổng hợp các hoạt động quanh Hà Nội, giúp bạn dễ dàng tìm kiếm địa điểm, khám phá sự kiện và lên lịch trình tham quan. Dữ liệu hiện tại là **Lễ hội Thiết kế Sáng tạo Hà Nội 2026** (13–28/11/2026).
 
 Đây là dự án cá nhân mình thực hiện với mong muốn việc tiếp cận thông tin và khám phá lễ hội trở nên thuận tiện hơn.
 

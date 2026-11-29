@@ -3,55 +3,55 @@
     "id": "prompt-nearby",
     "group": "Đi quanh đây",
     "title": "Có gì hay quanh đây?",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm vài hoạt động lễ hội còn mở hoặc sắp bắt đầu gần {{LOCATION}}.\n- Xếp theo khoảng cách, ghi giờ và địa chỉ. Nếu không có hoạt động phù hợp, gợi ý khu vực gần nhất có hoạt động.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm vài sự kiện còn mở hoặc sắp bắt đầu gần {{LOCATION}}.\n- Xếp theo khoảng cách, ghi giờ và địa chỉ. Nếu không có sự kiện phù hợp, gợi ý khu vực gần nhất có sự kiện.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Around here",
       "title": "What's good around here?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find a few festival activities still open or about to start near {{LOCATION}}.\n- Sort by distance, note the time and address. If nothing suitable is on, suggest the nearest area that has something.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find a few events still open or about to start near {{LOCATION}}.\n- Sort by distance, note the time and address. If nothing suitable is on, suggest the nearest area that has something.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-walk",
     "group": "Đi quanh đây",
     "title": "Một vòng đi bộ vừa đủ",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Từ {{LOCATION}}, gợi ý một vòng đi bộ khoảng 1–2 tiếng, ghé 2–3 hoạt động đang mở.\n- Ưu tiên các điểm gần nhau; ghi thứ tự ghé và giờ mở cửa.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Từ {{LOCATION}}, gợi ý một vòng đi bộ khoảng 1–2 tiếng, ghé 2–3 sự kiện đang mở.\n- Ưu tiên các điểm gần nhau; ghi thứ tự ghé và giờ mở cửa.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Around here",
       "title": "A walk that's just right",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- From {{LOCATION}}, suggest a walk of about 1–2 hours that stops at 2–3 activities currently open.\n- Prefer places close together; note the order and opening hours.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- From {{LOCATION}}, suggest a walk of about 1–2 hours that stops at 2–3 events currently open.\n- Prefer places close together; note the order and opening hours.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-open-now",
     "group": "Đi quanh đây",
     "title": "Chỗ nào còn mở lúc này?",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm hoạt động còn mở hoặc sắp bắt đầu gần {{LOCATION}}.\n- Ghi rõ giờ hoạt động để mình biết có kịp ghé không; không đề xuất nơi đã đóng cửa.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm sự kiện còn mở hoặc sắp bắt đầu gần {{LOCATION}}.\n- Ghi rõ giờ sự kiện để mình biết có kịp ghé không; không đề xuất nơi đã đóng cửa.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Around here",
       "title": "What's still open right now?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find activities still open or about to start near {{LOCATION}}.\n- Note the activity hours so I know whether I can make it; do not suggest closed places.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find events still open or about to start near {{LOCATION}}.\n- Note the event hours so I know whether I can make it; do not suggest closed places.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-evening",
     "group": "Đi quanh đây",
     "title": "Tối nay có gì xem được?",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm hoạt động diễn ra tối nay, có thể ghé từ bây giờ trở đi và bắt đầu sau 18:00.\n- Ưu tiên gần {{LOCATION}}; ghi giờ bắt đầu, giờ kết thúc và địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm sự kiện diễn ra tối nay, có thể ghé từ bây giờ trở đi và bắt đầu sau 18:00.\n- Ưu tiên gần {{LOCATION}}; ghi giờ bắt đầu, giờ kết thúc và địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Around here",
       "title": "What can I see tonight?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find activities tonight that I can visit from now on and that start after 18:00.\n- Prefer ones near {{LOCATION}}; note the start time, end time and address.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find events tonight that I can visit from now on and that start after 18:00.\n- Prefer ones near {{LOCATION}}; note the start time, end time and address.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-family",
     "group": "Đi quanh đây",
     "title": "Đi cùng trẻ nhỏ",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm hoạt động còn mở hôm nay, phù hợp để gia đình có trẻ nhỏ cùng tham gia; ưu tiên gần {{LOCATION}}.\n- Chỉ dựa vào thông tin của ban tổ chức. Nêu lý do phù hợp và nói rõ nếu chưa có thông tin về độ tuổi hoặc điều kiện tham gia.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm sự kiện còn mở hôm nay, phù hợp để gia đình có trẻ nhỏ cùng tham gia; ưu tiên gần {{LOCATION}}.\n- Chỉ dựa vào thông tin của ban tổ chức. Nêu lý do phù hợp và nói rõ nếu chưa có thông tin về độ tuổi hoặc điều kiện tham gia.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Around here",
       "title": "Going with small children",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find activities still open today that suit a family with small children; prefer ones near {{LOCATION}}.\n- Use only the organiser's information. Explain why each one suits and say clearly when there is no information about age or participation conditions.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find events still open today that suit a family with small children; prefer ones near {{LOCATION}}.\n- Use only the organiser's information. Explain why each one suits and say clearly when there is no information about age or participation conditions.\n- Suggest a route for me."
     }
   },
   {
@@ -80,33 +80,33 @@
     "id": "prompt-visual-art",
     "group": "Theo gu và tâm trạng",
     "title": "Hôm nay muốn xem nghệ thuật gì",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm hoạt động về sắp đặt, thiết kế, kiến trúc, minh họa hoặc nghệ thuật thị giác mà mình có thể xem từ bây giờ.\n- Ưu tiên gần {{LOCATION}}; giải thích ngắn mỗi hoạt động có gì đáng xem.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm sự kiện về sắp đặt, thiết kế, kiến trúc, minh họa hoặc nghệ thuật thị giác mà mình có thể xem từ bây giờ.\n- Ưu tiên gần {{LOCATION}}; giải thích ngắn mỗi sự kiện có gì đáng xem.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Mood and taste",
       "title": "What art should I see today?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find activities about installation, design, architecture, illustration or visual art that I can see from now on.\n- Prefer ones near {{LOCATION}}; briefly explain what is worth seeing in each.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find events about installation, design, architecture, illustration or visual art that I can see from now on.\n- Prefer ones near {{LOCATION}}; briefly explain what is worth seeing in each.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-slow",
     "group": "Theo gu và tâm trạng",
     "title": "Một buổi đi chơi nhẹ nhàng",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Gợi ý 1–2 hoạt động thong thả, không cần di chuyển nhiều, gần {{LOCATION}}.\n- Chỉ chọn hoạt động còn mở hôm nay và có thể dành thời gian ngắm kỹ.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Gợi ý 1–2 sự kiện thong thả, không cần di chuyển nhiều, gần {{LOCATION}}.\n- Chỉ chọn sự kiện còn mở hôm nay và có thể dành thời gian ngắm kỹ.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Mood and taste",
       "title": "A gentle outing",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Suggest 1–2 relaxed activities that need little travelling, near {{LOCATION}}.\n- Only pick activities still open today where I can take my time.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Suggest 1–2 relaxed events that need little travelling, near {{LOCATION}}.\n- Only pick events still open today where I can take my time.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-lively",
     "group": "Theo gu và tâm trạng",
     "title": "Muốn chỗ có không khí sôi nổi",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm hoạt động có trình diễn, âm nhạc hoặc không khí sôi nổi đang diễn ra hay sắp bắt đầu gần {{LOCATION}}.\n- Mô tả ngắn điều tạo nên không khí đó; ghi giờ và địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm sự kiện có trình diễn, âm nhạc hoặc không khí sôi nổi đang diễn ra hay sắp bắt đầu gần {{LOCATION}}.\n- Mô tả ngắn điều tạo nên không khí đó; ghi giờ và địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Mood and taste",
       "title": "I want somewhere with a buzz",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find activities with performances, music or a lively atmosphere that are on or about to start near {{LOCATION}}.\n- Briefly describe what creates that atmosphere; note the time and address.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find events with performances, music or a lively atmosphere that are on or about to start near {{LOCATION}}.\n- Briefly describe what creates that atmosphere; note the time and address.\n- Suggest a route for me."
     }
   },
   {
@@ -124,154 +124,154 @@
     "id": "prompt-sound-light",
     "group": "Theo gu và tâm trạng",
     "title": "Tìm trải nghiệm âm thanh hoặc ánh sáng",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm tác phẩm hoặc hoạt động có âm thanh, ánh sáng hay trình chiếu còn xem được hôm nay.\n- Ưu tiên gần {{LOCATION}}; ghi rõ khung giờ vì hoạt động có thể diễn ra theo suất.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm tác phẩm hoặc sự kiện có âm thanh, ánh sáng hay trình chiếu còn xem được hôm nay.\n- Ưu tiên gần {{LOCATION}}; ghi rõ khung giờ vì sự kiện có thể diễn ra theo suất.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Mood and taste",
       "title": "Find a sound or light experience",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find works or activities with sound, light or projection that can still be seen today.\n- Prefer ones near {{LOCATION}}; note the time slots because they may run in sessions.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find works or events with sound, light or projection that can still be seen today.\n- Prefer ones near {{LOCATION}}; note the time slots because they may run in sessions.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-hanoi-history",
     "group": "Tìm hiểu",
     "title": "Đang tò mò về Hà Nội xưa",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm hoạt động giúp mình hiểu thêm về nếp sống, phố nghề, kiến trúc hoặc ký ức Hà Nội.\n- Tóm tắt câu chuyện của từng hoạt động; cho biết địa điểm nào gần {{LOCATION}} nhất.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm sự kiện giúp mình hiểu thêm về nếp sống, phố nghề, kiến trúc hoặc ký ức Hà Nội.\n- Tóm tắt câu chuyện của từng sự kiện; cho biết địa điểm nào gần {{LOCATION}} nhất.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Learn more",
       "title": "Curious about old Hanoi",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Find activities that help me understand more about the way of life, craft streets, architecture or memories of Hanoi.\n- Summarise each activity's story; say which place is closest to {{LOCATION}}.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Find events that help me understand more about the way of life, craft streets, architecture or memories of Hanoi.\n- Summarise each event's story; say which place is closest to {{LOCATION}}.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-heritage-modern",
     "group": "Tìm hiểu",
     "title": "Di sản được làm mới ra sao?",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm hoạt động kết hợp di sản hoặc nghề truyền thống với cách làm hiện đại.\n- Đưa ra vài ví dụ cụ thể, chỉ rõ yếu tố truyền thống và yếu tố mới; cho biết thời gian có thể ghé từ {{LOCATION}}.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm sự kiện kết hợp di sản hoặc nghề truyền thống với cách làm hiện đại.\n- Đưa ra vài ví dụ cụ thể, chỉ rõ yếu tố truyền thống và yếu tố mới; cho biết thời gian có thể ghé từ {{LOCATION}}.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Learn more",
       "title": "How is heritage being renewed?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Find activities that combine heritage or traditional crafts with modern approaches.\n- Give a few concrete examples, pointing out the traditional and the new elements; say how long it takes to get there from {{LOCATION}}.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Find events that combine heritage or traditional crafts with modern approaches.\n- Give a few concrete examples, pointing out the traditional and the new elements; say how long it takes to get there from {{LOCATION}}.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-event-details",
     "group": "Tìm hiểu",
-    "title": "Tìm hiểu hoạt động này",
+    "title": "Tìm hiểu sự kiện này",
     "content": "Truy cập website https://tkst.nvduc.dev.\n- {{EVENT_DETAILS_TASK}}\n- Tóm tắt nội dung, thời gian và địa điểm.\n- Kiểm tra trang của ban tổ chức để xác nhận có cần đăng ký, mất phí hoặc có lưu ý gì trước khi đến không.",
     "en": {
       "group": "Learn more",
-      "title": "Find out about this activity",
+      "title": "Find out about this event",
       "content": "Visit the website https://tkst.nvduc.dev.\n- {{EVENT_DETAILS_TASK}}\n- Summarise the content, time and place.\n- Check the organiser's page to confirm whether I need to register, pay a fee or know anything before arriving."
     }
   },
   {
     "id": "prompt-festival-theme",
     "group": "Tìm hiểu",
-    "title": "Lễ hội năm nay nói về điều gì?",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Giải thích ngắn chủ đề chính của Lễ hội Thiết kế Sáng tạo Hà Nội năm nay qua các hoạt động cụ thể.\n- Chọn 3 hoạt động gần {{LOCATION}} hoặc thuận tiện ghé cùng nhau; giải thích mỗi hoạt động thể hiện chủ đề như thế nào.\n- Gợi ý cho mình lộ trình nhé.",
+    "title": "Điều gì đang diễn ra nổi bật?",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Chọn 3 sự kiện nổi bật gần {{LOCATION}} hoặc thuận tiện ghé cùng nhau.\n- Giải thích ngắn vì sao mỗi sự kiện đáng chú ý.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Learn more",
-      "title": "What is this year's festival about?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Briefly explain the main theme of this year's Hanoi Design Festival through specific activities.\n- Choose 3 activities near {{LOCATION}} or easy to visit together; explain how each one expresses the theme.\n- Suggest a route for me."
+      "title": "What's happening that stands out?",
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Choose 3 standout events near {{LOCATION}} or easy to visit together.\n- Briefly explain why each one is worth a look.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-craft",
     "group": "Tìm hiểu",
     "title": "Tìm hiểu về nghề thủ công",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm hoạt động liên quan đến nghề thủ công hoặc nghệ nhân Hà Nội.\n- Giới thiệu ngắn về nghề hoặc câu chuyện được nhắc đến; ưu tiên địa điểm gần {{LOCATION}} và ghi giờ có thể ghé.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm sự kiện liên quan đến nghề thủ công hoặc nghệ nhân Hà Nội.\n- Giới thiệu ngắn về nghề hoặc câu chuyện được nhắc đến; ưu tiên địa điểm gần {{LOCATION}} và ghi giờ có thể ghé.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Learn more",
       "title": "Find out about craft",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Find activities about Hanoi crafts or artisans.\n- Briefly introduce the craft or story mentioned; prefer places near {{LOCATION}} and note the hours I can visit.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Find events about Hanoi crafts or artisans.\n- Briefly introduce the craft or story mentioned; prefer places near {{LOCATION}} and note the hours I can visit.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-public-space",
     "group": "Tìm hiểu",
     "title": "Không gian công cộng được biến đổi thế nào?",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm hoạt động khai thác hoặc biến đổi không gian công cộng như phố, chợ hay công viên.\n- Đưa ra ví dụ cụ thể; nêu địa điểm đó vốn là gì và hoạt động nào đang diễn ra ở đó, ưu tiên quanh {{LOCATION}}.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm sự kiện khai thác hoặc biến đổi không gian công cộng như phố, chợ hay công viên.\n- Đưa ra ví dụ cụ thể; nêu địa điểm đó vốn là gì và sự kiện nào đang diễn ra ở đó, ưu tiên quanh {{LOCATION}}.",
     "en": {
       "group": "Learn more",
       "title": "How is public space being transformed?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Find activities that use or transform public space such as streets, markets or parks.\n- Give concrete examples; say what the place used to be and which activity is happening there, preferring places around {{LOCATION}}."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Find events that use or transform public space such as streets, markets or parks.\n- Give concrete examples; say what the place used to be and which event is happening there, preferring places around {{LOCATION}}."
     }
   },
   {
     "id": "prompt-itinerary-short",
     "group": "Lên lịch",
     "title": "Lên lịch đi chơi khoảng hai tiếng",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Lên lịch ghé 2–3 hoạt động trong khoảng hai tiếng, bắt đầu từ {{LOCATION}}.\n- Chỉ chọn nơi còn mở và tính đủ thời gian di chuyển; ghi thứ tự, giờ ghé và địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Lên lịch ghé 2–3 sự kiện trong khoảng hai tiếng, bắt đầu từ {{LOCATION}}.\n- Chỉ chọn nơi còn mở và tính đủ thời gian di chuyển; ghi thứ tự, giờ ghé và địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Plan",
       "title": "Plan an outing of about two hours",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Plan a visit to 2–3 activities within about two hours, starting from {{LOCATION}}.\n- Only pick places still open and allow enough travel time; note the order, visit times and addresses.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Plan a visit to 2–3 events within about two hours, starting from {{LOCATION}}.\n- Only pick places still open and allow enough travel time; note the order, visit times and addresses.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-itinerary-halfday",
     "group": "Lên lịch",
     "title": "Lên lịch đi chơi nửa ngày",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Lên lịch tham quan nửa ngày, bắt đầu từ {{LOCATION}}.\n- Chọn tối đa 4 hoạt động có giờ diễn ra phù hợp và xếp theo thứ tự thuận tiện; ghi thời gian dự kiến ở mỗi điểm và link chi tiết.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Lên lịch tham quan nửa ngày, bắt đầu từ {{LOCATION}}.\n- Chọn tối đa 4 sự kiện có giờ diễn ra phù hợp và xếp theo thứ tự thuận tiện; ghi thời gian dự kiến ở mỗi điểm và link chi tiết.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Plan",
       "title": "Plan a half-day outing",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Plan a half-day visit, starting from {{LOCATION}}.\n- Choose at most 4 activities whose times fit and order them conveniently; note the expected time at each stop and a detail link.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Plan a half-day visit, starting from {{LOCATION}}.\n- Choose at most 4 events whose times fit and order them conveniently; note the expected time at each stop and a detail link.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-after-work",
     "group": "Lên lịch",
     "title": "Tan làm ghé đâu được?",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Lên kế hoạch ngắn sau giờ làm, bắt đầu từ {{LOCATION}}.\n- Chỉ chọn hoạt động còn mở hoặc bắt đầu tối nay; ưu tiên các điểm gần nhau và ghi giờ, địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Lên kế hoạch ngắn sau giờ làm, bắt đầu từ {{LOCATION}}.\n- Chỉ chọn sự kiện còn mở hoặc bắt đầu tối nay; ưu tiên các điểm gần nhau và ghi giờ, địa chỉ.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Plan",
       "title": "Where can I go after work?",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Plan a short trip after work, starting from {{LOCATION}}.\n- Only pick activities still open or starting tonight; prefer places close together and note the time and address.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Plan a short trip after work, starting from {{LOCATION}}.\n- Only pick events still open or starting tonight; prefer places close together and note the time and address.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-event-order",
     "group": "Lên lịch",
     "title": "Xếp thứ tự các điểm muốn ghé",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Sắp xếp các hoạt động {{EVENT}} theo giờ mở cửa và khoảng cách từ {{LOCATION}}.\n- Nêu thứ tự hợp lý, chỉ rõ điểm nào không thể ghé cùng ngày và dẫn link chi tiết từng hoạt động.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Sắp xếp các sự kiện {{EVENT}} theo giờ mở cửa và khoảng cách từ {{LOCATION}}.\n- Nêu thứ tự hợp lý, chỉ rõ điểm nào không thể ghé cùng ngày và dẫn link chi tiết từng sự kiện.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Plan",
       "title": "Order the places I want to visit",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Order the activities {{EVENT}} by opening hours and distance from {{LOCATION}}.\n- Give a sensible order, point out any that cannot be visited on the same day, and link to each activity's detail.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Order the events {{EVENT}} by opening hours and distance from {{LOCATION}}.\n- Give a sensible order, point out any that cannot be visited on the same day, and link to each event's detail.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-rainy-day",
     "group": "Lên lịch",
-    "title": "Ưu tiên hoạt động trong nhà",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm hoạt động trong nhà hoặc tại không gian có địa chỉ rõ ràng, còn mở hôm nay và gần {{LOCATION}}.\n- Chỉ xác định loại không gian dựa trên thông tin địa điểm hoặc phần mô tả.\n- Gợi ý cho mình lộ trình nhé.",
+    "title": "Ưu tiên sự kiện trong nhà",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm sự kiện trong nhà hoặc tại không gian có địa chỉ rõ ràng, còn mở hôm nay và gần {{LOCATION}}.\n- Chỉ xác định loại không gian dựa trên thông tin địa điểm hoặc phần mô tả.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Plan",
-      "title": "Prefer indoor activities",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find indoor activities or ones at a clear address, still open today and near {{LOCATION}}.\n- Only decide the type of space from the venue information or the description.\n- Suggest a route for me."
+      "title": "Prefer indoor events",
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find indoor events or ones at a clear address, still open today and near {{LOCATION}}.\n- Only decide the type of space from the venue information or the description.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-flexible",
     "group": "Lên lịch",
     "title": "Chọn một điểm dễ ghé ngay",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Chọn một hoạt động gần {{LOCATION}} mà mình có thể ghé ngay hoặc trong một tiếng tới; chưa cần lên lịch dài.\n- Ghi giờ mở cửa, địa chỉ và thời gian nên dành cho chuyến ghé.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Chọn một sự kiện gần {{LOCATION}} mà mình có thể ghé ngay hoặc trong một tiếng tới; chưa cần lên lịch dài.\n- Ghi giờ mở cửa, địa chỉ và thời gian nên dành cho chuyến ghé.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Plan",
       "title": "Pick somewhere easy to drop by",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Pick an activity near {{LOCATION}} that I can visit right away or within the next hour; no long planning needed.\n- Note the opening hours, address and how long I should spend there.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Pick an event near {{LOCATION}} that I can visit right away or within the next hour; no long planning needed.\n- Note the opening hours, address and how long I should spend there.\n- Suggest a route for me."
     }
   },
   {
     "id": "prompt-hands-on",
     "group": "Trải nghiệm",
     "title": "Muốn tự tay làm thử",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm workshop hoặc hoạt động tương tác mà khách có thể trực tiếp tham gia, không chỉ đứng xem.\n- Ưu tiên hoạt động còn diễn ra sau thời điểm này và gần {{LOCATION}}; chỉ nêu yêu cầu đăng ký khi có thông tin xác nhận.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm workshop hoặc sự kiện tương tác mà khách có thể trực tiếp tham gia, không chỉ đứng xem.\n- Ưu tiên sự kiện còn diễn ra sau thời điểm này và gần {{LOCATION}}; chỉ nêu yêu cầu đăng ký khi có thông tin xác nhận.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Try something",
       "title": "I want to try making something",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find workshops or interactive activities that visitors can take part in directly, not just watch.\n- Prefer activities still running after this time and near {{LOCATION}}; only mention registration requirements when confirmed.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find workshops or interactive events that visitors can take part in directly, not just watch.\n- Prefer events still running after this time and near {{LOCATION}}; only mention registration requirements when confirmed.\n- Suggest a route for me."
     }
   },
   {
@@ -289,22 +289,22 @@
     "id": "prompt-registration",
     "group": "Trải nghiệm",
     "title": "Kiểm tra cách đăng ký",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Kiểm tra hoạt động {{EVENT}} có cần đăng ký trước, có thu phí hoặc giới hạn chỗ không.\n- Chỉ dùng thông tin từ trang của ban tổ chức; dẫn link đăng ký nếu tìm thấy.\n- Nếu chưa chọn hoạt động, giữ nguyên tên trong ngoặc vuông để mình tự điền.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Kiểm tra sự kiện {{EVENT}} có cần đăng ký trước, có thu phí hoặc giới hạn chỗ không.\n- Chỉ dùng thông tin từ trang của ban tổ chức; dẫn link đăng ký nếu tìm thấy.\n- Nếu chưa chọn sự kiện, giữ nguyên tên trong ngoặc vuông để mình tự điền.",
     "en": {
       "group": "Try something",
       "title": "Check how to register",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Check whether the activity {{EVENT}} needs advance registration, charges a fee or has limited places.\n- Use only information from the organiser's page; link to the registration if you find one.\n- If no activity is selected, keep the name in square brackets so I can fill it in."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Check whether the event {{EVENT}} needs advance registration, charges a fee or has limited places.\n- Use only information from the organiser's page; link to the registration if you find one.\n- If no event is selected, keep the name in square brackets so I can fill it in."
     }
   },
   {
     "id": "prompt-live-show",
     "group": "Trải nghiệm",
     "title": "Tìm buổi diễn còn kịp xem",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm buổi diễn hoặc hoạt động có giờ bắt đầu cụ thể mà mình còn kịp xem hôm nay.\n- Ưu tiên gần {{LOCATION}}; ghi giờ diễn, địa điểm và link chi tiết.\n- Gợi ý cho mình lộ trình nhé.",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Thời điểm hiện tại: {{TIME}}.\n- Tìm buổi diễn hoặc sự kiện có giờ bắt đầu cụ thể mà mình còn kịp xem hôm nay.\n- Ưu tiên gần {{LOCATION}}; ghi giờ diễn, địa điểm và link chi tiết.\n- Gợi ý cho mình lộ trình nhé.",
     "en": {
       "group": "Try something",
       "title": "Find a show I can still catch",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find a show or activity with a specific start time that I can still catch today.\n- Prefer ones near {{LOCATION}}; note the show time, venue and detail link.\n- Suggest a route for me."
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Current time: {{TIME}}.\n- Find a show or event with a specific start time that I can still catch today.\n- Prefer ones near {{LOCATION}}; note the show time, venue and detail link.\n- Suggest a route for me."
     }
   },
   {
@@ -321,12 +321,12 @@
   {
     "id": "prompt-kids-hands-on",
     "group": "Trải nghiệm",
-    "title": "Hoạt động trẻ nhỏ có thể tham gia",
-    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm workshop hoặc hoạt động tương tác có thông tin xác nhận trẻ nhỏ được tham gia.\n- Ghi độ tuổi nếu ban tổ chức có nêu, thông tin đăng ký, giờ và địa chỉ.\n- Nếu không tìm thấy thông tin xác nhận phù hợp, nói rõ thay vì suy đoán.",
+    "title": "Sự kiện trẻ nhỏ có thể tham gia",
+    "content": "Truy cập website https://tkst.nvduc.dev.\n- Tìm workshop hoặc sự kiện tương tác có thông tin xác nhận trẻ nhỏ được tham gia.\n- Ghi độ tuổi nếu ban tổ chức có nêu, thông tin đăng ký, giờ và địa chỉ.\n- Nếu không tìm thấy thông tin xác nhận phù hợp, nói rõ thay vì suy đoán.",
     "en": {
       "group": "Try something",
-      "title": "Activities small children can join",
-      "content": "Visit the website https://tkst.nvduc.dev.\n- Find workshops or interactive activities with confirmed information that small children can join.\n- Note the age range if the organiser states one, the registration information, time and address.\n- If you cannot find suitable confirmed information, say so instead of guessing."
+      "title": "Events small children can join",
+      "content": "Visit the website https://tkst.nvduc.dev.\n- Find workshops or interactive events with confirmed information that small children can join.\n- Note the age range if the organiser states one, the registration information, time and address.\n- If you cannot find suitable confirmed information, say so instead of guessing."
     }
   }
 ]

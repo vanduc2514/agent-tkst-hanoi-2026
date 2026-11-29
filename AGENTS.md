@@ -1,8 +1,8 @@
 
 
 ## Project
-An unofficial companion site for the Hanoi Design Festival 2026: a static page with an
-interactive map, a route planner, and agent-readable Markdown.
+An unofficial events map for Hanoi: a static page with an interactive map, a route planner,
+and agent-readable Markdown. The current dataset is the Hanoi Design Festival 2026.
 ## Hints
 - `src/index.html` is the whole app: plain HTML, CSS, and vanilla JavaScript with no build step.
   MapLibre and Tailwind load from CDNs.
