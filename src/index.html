@@ -201,6 +201,16 @@
       background-position: right 10px center; background-repeat: no-repeat;
     }
     .filter-select option { color: var(--ink); }
+    /* Native date picker: keep the platform calendar affordance and impose no range. */
+    .date-input { appearance: auto; padding: 0 10px; background-image: none; }
+    .date-input::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+    .date-reset {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 30px; margin-top: 7px;
+      border: 1px solid #e2e8e4; border-radius: 8px; padding: 0 9px;
+      color: var(--green); background: #fff; font-size: 10px; font-weight: 700;
+    }
+    .date-reset:hover { border-color: #b7cfc0; background: #eef7f0; }
+    .date-reset[hidden] { display: none; }
     .cluster-key { display: flex; flex-wrap: wrap; gap: 7px; padding: 12px 0 2px; }
     .cluster-chip { display: inline-flex; align-items: center; gap: 6px; color: #6f7b76; font-size: 10px; }
     .cluster-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
@@ -745,12 +755,10 @@
               <input class="search-input" id="search-input" type="search" data-i18n-attr="placeholder:search.placeholder" placeholder="Tên, nghệ sĩ, địa điểm, từ khóa — không cần dấu..." autocomplete="off">
             </label>
             <div class="filter-grid">
-              <label>
-                <span class="sr-only" data-i18n="filters.dateSr">Chọn ngày</span>
-                <select class="filter-select" id="date-filter" data-i18n-attr="aria-label:filters.dateAria" aria-label="Lọc theo ngày">
-                  <option value="" data-i18n="filters.dateAll">Tất cả ngày</option>
-                </select>
-              </label>
+              <div>
+                <label class="sr-only" for="date-filter" data-i18n="filters.dateSr">Chọn ngày</label>
+                <input class="filter-select date-input" id="date-filter" type="date" data-i18n-attr="aria-label:filters.dateAria" aria-label="Lọc theo ngày">
+              </div>
               <label>
                 <span class="sr-only" data-i18n="filters.clusterSr">Chọn cụm</span>
                 <select class="filter-select" id="cluster-filter" data-i18n-attr="aria-label:filters.clusterAria" aria-label="Lọc theo cụm">
@@ -758,6 +766,9 @@
                 </select>
               </label>
             </div>
+            <button class="date-reset" id="date-reset" type="button" hidden>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-i18n="filters.dateAll">Tất cả ngày</span>
+            </button>
             <div class="cluster-key" id="cluster-key" data-i18n-attr="aria-label:clusterKey.aria" aria-label="Chú giải màu sắc cụm"></div>
           </div>
           <div class="event-list" id="event-list" aria-live="polite"></div>
@@ -1647,27 +1658,14 @@
           ).join("");
         }
 
-        function festivalDates() {
-          const dates = [];
-          const cursor = new Date(`${FESTIVAL_START}T12:00:00+07:00`);
-          const last = new Date(`${FESTIVAL_END}T12:00:00+07:00`);
-          while (cursor <= last) {
-            dates.push(cursor.toISOString().slice(0, 10));
-            cursor.setUTCDate(cursor.getUTCDate() + 1);
-          }
-          return { dates, active: dates.filter((date) => eventsOnDate(date).length > 0) };
-        }
-
-        // Rebuilds the translated <option> labels without touching the visitor's current
-        // selection; renderFilters() below adds the first-visit defaults on top.
+        // Rebuilds the translated cluster options and syncs the date input. The date
+        // field is a native picker with no min/max, so any day can be chosen.
         function refreshFilterOptions() {
-          const { active } = festivalDates();
-          const dateSelect = $("#date-filter");
-          if (dateSelect) {
-            dateSelect.innerHTML = `<option value="">${t("filters.dateAll")}</option>` +
-              active.map((date) => `<option value="${date}">${escapeHtml(formatDate(date))}</option>`).join("");
-            dateSelect.value = state.filters.date;
-            if (dateSelect.value !== state.filters.date) dateSelect.value = "";
+          const dateInput = $("#date-filter");
+          if (dateInput) {
+            dateInput.value = state.filters.date || "";
+            dateInput.removeAttribute("min");
+            dateInput.removeAttribute("max");
           }
           const clusterSelect = $("#cluster-filter");
           if (clusterSelect) {
@@ -1676,27 +1674,30 @@
             clusterSelect.value = state.filters.cluster;
           }
           renderClusterKey("#cluster-key");
-          return active;
+        }
+
+        function updateDateReset() {
+          const reset = $("#date-reset");
+          if (reset) reset.hidden = !state.filters.date;
         }
 
         function renderFilters() {
-          const active = refreshFilterOptions();
           const today = hanoiDateTime(new Date()).date;
-          const liveAvailable = today >= FESTIVAL_START && today <= FESTIVAL_END && active.includes(today);
-          const defaultDate = liveAvailable ? today : active[active.length - 1] || "";
-          state.filters.date = defaultDate;
-          // Live is the default view: today's events that are still open. It only makes
-          // sense when the festival is on today, so the button drops out otherwise.
-          state.live = liveAvailable;
-          $("#date-filter").value = defaultDate;
+          const hasEventsToday = eventsOnDate(today).length > 0;
+          // No date range is imposed: start on today when something is on, otherwise
+          // show every event and let the visitor choose any date.
+          state.filters.date = hasEventsToday ? today : "";
+          state.live = hasEventsToday;
+          refreshFilterOptions();
           updateLiveButton();
+          updateDateReset();
         }
 
         function updateLiveButton() {
           const button = $("#live-toggle");
           if (!button) return;
           const today = hanoiDateTime(new Date()).date;
-          const available = today >= FESTIVAL_START && today <= FESTIVAL_END && eventsOnDate(today).length > 0;
+          const available = eventsOnDate(today).length > 0;
           const on = !!state.live && available;
           button.disabled = !available;
           button.classList.toggle("is-on", on);
@@ -1760,10 +1761,11 @@
           state.live = !!on;
           if (syncDate && state.live) {
             state.filters.date = today;
-            const select = $("#date-filter");
-            if (select) select.value = today;
+            const input = $("#date-filter");
+            if (input) input.value = today;
           }
           updateLiveButton();
+          updateDateReset();
           applyFilters();
           refreshPromptFields();
           if (!quiet) {
@@ -2739,7 +2741,7 @@
           if (kind === "explore") {
             if (!$("#live-toggle").disabled) setLive(true, { quiet: true });
             const today = hanoiDateTime(new Date()).date;
-            const openToday = today >= FESTIVAL_START && today <= FESTIVAL_END && eventsOnDate(today).length > 0;
+            const openToday = eventsOnDate(today).length > 0;
             showMapNote(t(openToday ? "live.noteOn" : "live.noteNoEvents"));
           } else if (kind === "route") {
             const disclosure = $("#preset-disclosure");
@@ -3504,6 +3506,7 @@
           updateLangButton();
           refreshBrandSummary();
           refreshFilterOptions();
+          updateDateReset();
           renderEvents();
           renderEventMarkers();
           renderRoute();
@@ -3524,12 +3527,23 @@
           });
           $("#date-filter").addEventListener("change", (event) => {
             // Choosing a date is a request to see that day, so it overrides Live: the
-            // map shows every activity of the chosen day, and "Tất cả ngày" shows the
-            // whole programme. Only the Live button brings the clock back.
+            // map shows every event of the chosen day. An empty value means all days.
             state.filters.date = event.target.value;
             state.live = false;
             state.filters.live = false;
             updateLiveButton();
+            updateDateReset();
+            refreshPromptFields();
+            applyFilters();
+          });
+          $("#date-reset").addEventListener("click", () => {
+            state.filters.date = "";
+            state.live = false;
+            state.filters.live = false;
+            const input = $("#date-filter");
+            if (input) input.value = "";
+            updateLiveButton();
+            updateDateReset();
             refreshPromptFields();
             applyFilters();
           });
